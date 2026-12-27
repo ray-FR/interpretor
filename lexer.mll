@@ -3,7 +3,10 @@
   exception Error of char
 }
 
+let alpha = [ 'a' - 'z' 'A' - 'Z']
 let num = ['0'-'9']
+let identifier = alpha (alpha | num | '-' | '_')*
+let string = ('"'  (alpha | ''' | ' ')* '"') | (''' (alpha | ' ')* ''')
 
 rule token = parse
 | eof             { Lend }
@@ -12,4 +15,5 @@ rule token = parse
 | "true"           { Lbool (true) }
 | "false"           { Lbool (false) }
 | num+ as n       { Lint (int_of_string n) }
+| string as s     {Lstr (s)}
 | _ as c          { raise (Error c) }

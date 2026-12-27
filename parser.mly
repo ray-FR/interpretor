@@ -4,6 +4,7 @@
 %}
 
 %token <int> Lint
+%token <string> Lstr
 %token <bool> Lbool
 %token Lend
 
@@ -23,5 +24,8 @@ expr:
 }
 | Lbool {
   Bool { value = $1 ; pos = sp 1 }
+}
+| Lstr {
+  Str { value = $1 ; pos = sp 1 }
 }
 ;
