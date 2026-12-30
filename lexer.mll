@@ -14,6 +14,10 @@ rule token = parse
 | '\n'            { Lexing.new_line lexbuf; token lexbuf }
 | "true"           { Lbool (true) }
 | "false"           { Lbool (false) }
+| ","             { Lsc }
+| "="             { Lassign }
+
 | num+ as n       { Lint (int_of_string n) }
 | string as s     {Lstr (s)}
+| identifier as i {Lvar (i)}
 | _ as c          { raise (Error c) }

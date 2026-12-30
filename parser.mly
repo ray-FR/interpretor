@@ -4,18 +4,24 @@
 %}
 
 %token <int> Lint
+%token <string> Lvar
 %token <string> Lstr
 %token <bool> Lbool
-%token Lend
+%token Lend Lsc Lassign
 
 %start prog
 
-%type <Ast.Syntax.expr> prog
+%type <Ast.Syntax.prog> prog
 
 %%
 
 prog:
-| expr Lend { $1 }
+| Lend { [] }
+| instr Lsc prog {$1 :: $3}
+;
+
+instr:
+| Lvar Lassign expr { Assign { var = $1; expr = $3 ; pos = sp 2 } }
 ;
 
 expr:
@@ -27,5 +33,8 @@ expr:
 }
 | Lstr {
   Str { value = $1 ; pos = sp 1 }
+}
+| Lvar {
+  Var { name = $1 ; pos = sp 1 }
 }
 ;

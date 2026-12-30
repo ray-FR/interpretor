@@ -16,7 +16,7 @@ let () =
     let syntax = Parser.prog Lexer.token buf in close_in f ;
     let ir = Semantics.analyze syntax in
     let res = Interp.eval ir in
-    Printer.print_value res
+    print_endline(Printer.string_of_ir res)
   with
   | Lexer.Error c ->
      err (Printf.sprintf "unrecognized char '%c'" c) (Lexing.lexeme_start_p buf)
