@@ -1,7 +1,7 @@
 type type_t =
   | Int_t
   | Bool_t
-  | String_t
+  | Str_t
 
 module Syntax = struct
   type ident = string

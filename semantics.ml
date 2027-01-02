@@ -8,7 +8,7 @@ let rec analyze_expr env expr =
   match expr with
   | Syntax.Int n -> Int n.value, Int_t
   | Syntax.Bool b -> Bool b.value, Bool_t
-  | Syntax.Str s -> Str s.value, String_t
+  | Syntax.Str s -> Str s.value, Str_t
   | Syntax.Var v -> 
     if Env.mem v.name env then
       Var v.name, Env.find v.name env
