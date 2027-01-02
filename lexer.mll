@@ -16,7 +16,7 @@ rule token = parse
 | "false"           { Lbool (false) }
 | ","             { Lsc }
 | "="             { Lassign }
-
+| "return"        { Lreturn }
 | num+ as n       { Lint (int_of_string n) }
 | string as s     {Lstr (s)}
 | identifier as i {Lvar (i)}

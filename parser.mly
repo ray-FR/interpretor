@@ -7,7 +7,7 @@
 %token <string> Lvar
 %token <string> Lstr
 %token <bool> Lbool
-%token Lend Lsc Lassign
+%token Lend Lsc Lassign Lreturn 
 
 %start prog
 
@@ -22,6 +22,7 @@ prog:
 
 instr:
 | Lvar Lassign expr { Assign { var = $1; expr = $3 ; pos = sp 2 } }
+| Lreturn expr      { Return { expr = $2 ; pos = sp 1 } } 
 ;
 
 expr:

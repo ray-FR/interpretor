@@ -18,6 +18,8 @@ module Syntax = struct
   | Assign of { var : ident
               ; expr: expr
               ; pos: Lexing.position }
+  | Return of { expr: expr
+              ; pos: Lexing.position }
   and prog = instr list
 end
 
@@ -30,5 +32,6 @@ module IR = struct
   | Var of ident
   type instr = 
   | Assign of ident * expr
+  | Return of expr
   and prog = instr list
 end

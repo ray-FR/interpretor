@@ -21,6 +21,10 @@ let analyze_instr env instr =
     let ae, et = analyze_expr env a.expr in
     Assign (a.var, ae)
     , Env.add a.var et env
+  | Syntax.Return r ->
+     let ae, _ = analyze_expr env r.expr in
+     Return ae, env
+
 
 let rec analyze_block env block =
   match block with

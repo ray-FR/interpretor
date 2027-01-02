@@ -16,6 +16,9 @@ let eval_instr env instr =
       let value = eval_expr env e in
       Assign(v, e)
       , Env.add v value env
+  | Return r ->
+      let value = eval_expr env r in
+      Return value, env 
 
 
 let rec eval_instr_block env = function
