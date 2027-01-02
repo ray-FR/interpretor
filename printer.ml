@@ -5,10 +5,11 @@ open Ast.IR
       | Int n       -> (string_of_int n)
       | Bool b      -> (string_of_bool b)
       | Str s       -> s
-      | Var v       -> "Var \"" ^ v ^ "\""
+      | _ -> failwith "should not happen"
 
     and fmt_i = function
-      | Assign (v, e) -> "\"" ^ v ^ "\" is " ^ (fmt_e e) ^ ","
-    and fmt_b b = "[\n" ^ (String.concat "\n" (List.map fmt_i b)) ^ "\n]"
+      | Return e      -> fmt_e e
+      | _ -> ""
+    and fmt_b b = "BEG\n\t" ^ (String.concat "" (List.map fmt_i b)) ^ ",\nEND"
     in fmt_b ast
 
